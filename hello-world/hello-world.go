@@ -3,5 +3,10 @@ package main
 import "fmt"
 
 func main() {
-	fmt.Println("Hello World")
+	// Comment
+	fmt.Println("Hello World") // Comment
+
+	/* 
+		Multi-line Comment
+	*/
 }
