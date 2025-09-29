@@ -64,6 +64,26 @@ func main() {
 	// fmt.Println(firstSlice...); => error
 	firstSlice = append(firstSlice, secondSlice...);
 	fmt.Println(firstSlice);
+
+	// If statement
+	num := 20;
+	if num >= 10 {
+		fmt.Println("Num is more than 10.");
+		if num > 15 {
+			fmt.Println("Num is also more than 15.");
+		}
+	} else if num >= 5 {
+		fmt.Println("Num is less than 10 and more than 5.");
+	} else {
+		fmt.Println("Num is less than 5.");
+	}
+
+	// Switch statements
+	// The switch statement in Go is similar to the ones in C, C++, Java, JavaScript, and PHP. 
+	// The difference is that it only runs the matched case so it does not need a break statement.
+	fmt.Println(dayStatus(0));
+	fmt.Println(dayStatus(1));
+	fmt.Println(dayStatus(6));
 }
 
 /* 
@@ -83,4 +103,15 @@ func createCopiedSlice() []int {
 	result := make([]int, len(sub))  // Allocate new slice
 	copy(result, sub)                // Copy the needed values
 	return result                    // No reference to big array anymore
+}
+
+func dayStatus(dayOfWeek int) string {
+	switch dayOfWeek {
+	case 1, 2, 3, 4, 5:	
+		return "Busy";
+	case 6, 7:
+		return "Off-Work";
+	default:
+		return "Invalid";
+	}
 }
