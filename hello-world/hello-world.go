@@ -1,8 +1,9 @@
-package main 
+package main
 
 import "fmt"
 
 // a := 1	=> syntax error: non-declaration statement outside function body
+const separator string = "...";
 
 func main() {
 	// Comment
@@ -17,7 +18,6 @@ func main() {
 	var myName string = "Mohammad";
 	var myLove = "Coding";
 	var yearsLater int;
-	separator := "...";
 
 	fmt.Printf("My name is %v. I'm %v years old.\n", myName, myAge);
 	fmt.Printf("I love %v.\n", myLove);
@@ -81,9 +81,17 @@ func main() {
 	// Switch statements
 	// The switch statement in Go is similar to the ones in C, C++, Java, JavaScript, and PHP. 
 	// The difference is that it only runs the matched case so it does not need a break statement.
-	fmt.Println(dayStatus(0));
-	fmt.Println(dayStatus(1));
-	fmt.Println(dayStatus(6));
+	printDayStatus(0);
+	printDayStatus(1);
+	printDayStatus(6);
+
+	separatorLine();
+	// Loop
+	nestedLoopDemo();
+	fruits := [3]string{"apple", "orange", "banana"}
+	for idx, val := range fruits {
+		fmt.Printf("%v\t%v\n", idx, val)
+	}
 }
 
 /* 
@@ -105,13 +113,37 @@ func createCopiedSlice() []int {
 	return result                    // No reference to big array anymore
 }
 
-func dayStatus(dayOfWeek int) string {
+
+func printDayStatus(dayOfWeek int) {
+	status, _ := dayStatus(dayOfWeek);
+	fmt.Println(status);
+}
+
+func dayStatus(dayOfWeek int) (status string, statusCode int) {
 	switch dayOfWeek {
 	case 1, 2, 3, 4, 5:	
-		return "Busy";
+		status = "Busy";
+		statusCode = 1
 	case 6, 7:
-		return "Off-Work";
+		status = "Off-Work";
+		statusCode = 2
 	default:
-		return "Invalid";
+		status = "Invalid";
+		statusCode = 3
+	}
+	return
+}
+
+func separatorLine() {
+	fmt.Println(separator);
+}
+
+func nestedLoopDemo() {
+	adj := [2]string{"big", "tasty"}
+	fruits := [3]string{"apple", "orange", "banana"}
+	for i:=0; i < len(adj); i++ {
+		for j:=0; j < len(fruits); j++ {
+			fmt.Println(adj[i],fruits[j])
+		}
 	}
 }
